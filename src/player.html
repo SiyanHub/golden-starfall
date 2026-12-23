@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030409">
+<title>鎏金星河 · 圣夜织梦</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23ffdfa6' d='M20 0L24 16L40 20L24 24L20 40L16 24L0 20L16 16Z'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--cream:#ffedcc}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body,html{margin:0;width:100%;height:100%;overflow:hidden;background:#020308;color:var(--cream);font:14px "Segoe UI","Microsoft YaHei",sans-serif}
+canvas,video{width:100%;height:100%;display:block;position:fixed;inset:0;object-fit:contain}
+canvas{touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+body.quiet canvas{cursor:none}
+[hidden]{display:none!important}
+#deck{position:fixed;display:flex;align-items:center;gap:4px;bottom:max(17px,env(safe-area-inset-bottom));left:50%;padding:6px 10px;
+background:rgba(10,10,16,.72);border:1px solid #ffebc03d;border-radius:36px;box-shadow:0 6px 30px #0004;
+backdrop-filter:blur(18px);transform:translate(-50%,14px);opacity:0;pointer-events:none;transition:opacity .35s,transform .35s}
+#deck.visible,#deck:focus-within:has(:focus-visible){opacity:1;transform:translate(-50%,0);pointer-events:auto}
+button{width:37px;height:37px;background:none;color:#fff6e6;border:0;border-radius:50%;padding:8px;cursor:pointer;display:grid;place-items:center;transition:background .2s}
+button:hover,button:focus-visible{color:#ffdea0;background:#f8ebda22}
+:focus-visible{outline:1px solid #ffdc9e;outline-offset:2px}
+button svg{stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.55;fill:none;width:20px;height:20px}
+#titleToggle[aria-pressed=false]{opacity:.58}
+#seek{margin:0 7px;width:clamp(60px,calc(100vw - 270px),180px);height:26px;appearance:none;background:transparent;cursor:pointer;accent-color:var(--cream)}
+#seek::-webkit-slider-runnable-track{height:2px;border-radius:3px;background:linear-gradient(to right,var(--cream) var(--ratio,0%),#ffffff48 var(--ratio,0%))}
+#seek::-webkit-slider-thumb{appearance:none;width:10px;height:10px;border-radius:50%;margin-top:-4px;background:var(--cream);box-shadow:0 0 8px #ffdb9680}
+#seek::-moz-range-track{height:2px;background:#fff5}
+#seek::-moz-range-progress{background:var(--cream)}
+#seek::-moz-range-thumb{width:10px;height:10px;border-radius:50%;border:0;background:var(--cream)}
+#notice{position:fixed;bottom:10%;left:0;width:100%;text-align:center;line-height:1.85;padding:0 10vw}
+@media(max-width:355px){#deck{padding:3px;gap:0}button{width:33px}}
+</style>
+</head>
+<body>
+<canvas id="scene" role="img" aria-label="银色星尘在旋转的蓝金星河中汇成圣诞树，枝梢闪耀着粉、金和冰蓝色星光，树顶星环点亮，烟花绽放。"></canvas>
+<video id="backup" hidden muted loop controls playsinline aria-label="圣诞树动画视频"></video>
+<div id="deck" role="group" aria-label="动画控制">
+  <button id="restart" title="重新播放 (R)" aria-label="重新播放"><svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 6M4 4v6h6"/></svg></button>
+  <button id="toggle" title="暂停 (空格)" aria-label="暂停"><svg viewBox="0 0 24 24"><path id="playIcon" d="M8 5v14M16 5v14" stroke-width="2.65"/></svg></button>
+  <input id="seek" type="range" min="0" step="0.01" value="0" max="18.07" aria-label="播放进度">
+  <button id="reveal" title="查看完整圣诞树 (G)" aria-label="查看完整圣诞树"><svg viewBox="0 0 24 24"><path d="m10 3 2.5 7.5L20 13l-7.5 2.5L10 23l-2.5-7.5L1 13l6.5-2.5Z"/><path d="M19 1v6m-3-3h6"/></svg></button>
+  <button id="titleToggle" title="片尾题字 (T)" aria-label="片尾题字" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M5 8V5h14v3M12 5v14m-3 0h6"/></svg></button>
+  <button id="screen" title="全屏 (F)" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+</div>
+<div id="notice" role="status" hidden></div>
+<script>
+'use strict';
+const sceneData = /*__SCENE__*/;
+const shaders = /*__SHADERS__*/;
+const titleURL = 'data:image/png;base64,__TITLE__';
+/*__PLAYER__*/
+</script>
+</body>
+</html>
